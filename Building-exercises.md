@@ -89,23 +89,23 @@ MMP promises randomised problems. To do this we use what we call "variables" cau
 - **Number**: This will choose a random number between what you set as min and what you set as max. Step is the distance between numbers. For instance, if `min=4`, `max=10`, and `step=2`, then the choices for the random number will be `4,6,8,10`.
 - **Letter**: Sometimes you just need a random letter for algebra. This will give you one. Put the letters you don't want in `exclude`. To say you don't want another letter variable put it in curly brackets.
 
-### Answers
+## Answers
 
 Answers are almost always in curly brackets. For instance, if the answer is `a+b` then you'll put in `{{a+b}}` in the answer field. This will make it work out what `a+b` is for you and put that as the answer.
 
 Here are the potential answer types you can have:
 
-#### Numbers
+### Numbers
 
 You need to give an answer that ends up as a number. I.e. the answer is likely going to be something like `{{a+b}}`.
 
 There's a catch, though. Computers aren't very good with numbers, especially decimals. For instance, if the final answer is `0.3` then even if the student puts in `0.3` they won't get it right. This is due to some weirdness around base 2. To make up for this we have Precision, which is how close the student needs to be, and Decimal Places, which is how many decimal places to show when printing out the answer.
 
-#### Text
+### Text
 
 The answer is some letters, usually one letter.
 
-#### Fillins
+### Fillins
 
 This is a bit harder. Sometimes you have a fancy maths equation and you want the student to fill in the missing numbers. For instance, you might have a matrix, or you might be asking for the result of an exponent. To allow this we have the **Fillins** answer type.
 
