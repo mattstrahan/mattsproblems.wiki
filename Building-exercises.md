@@ -1,0 +1,115 @@
+Exercises are the core of Matt's Maths Problems. They contain maths problems, which is two thirds of the "Matt's Maths Problems" name. This page goes over what you need to know to start building your own exercises.
+
+When you're building an exercise, keep in mind that I'm trying to make a big repository of exercises for everyone to use. If you make a good exercise send it to me, ideally with a pull request or issue in Github here.
+
+# Overall concepts
+
+There's three concepts you need to know before you start making exercises. They are:
+
+- **Markdown**: This is used to format all your text and do stuff like make things bold.
+- **Curly braces**: Also called "[Nunjucks](https://mozilla.github.io/nunjucks/)", curly braces will turn `{{a+b}}` into `4` (that is, if `a=3` and `b=1` of course).
+- **Maths equations**: Writing maths equations when you only have a keyboard and no pen and paper is pretty hard. To get around this we use a language called "Latex".
+
+Below we'll go through them in a bit more detail.
+
+## Markdown
+
+I haven't been able to put in Microsoft Word into the app. Microsoft won't let me and let's just say it'll make the app a bit heavy. So we're left with text but we still want to make things bold, include links and images, and make things look pretty. Luckily Markdown does just that.
+
+Here's some of the ways to format things in Markdown:
+
+`*One asterisk makes things italic*`: *One astrisk makes things italic*`
+
+`**Two asterisks make things bold!**`: **Two astrisks make things bold!**
+
+You can even put in a table like this:
+
+```
+| This is a heading | And the heading of the second column |
+| ----------------- | ------------------------------------ |
+| This is a row     | This is the second row second column |
+```
+
+| This is a heading | And the heading of the second column |
+| ----------------- | ------------------------------------ |
+| This is a row     | This is the second row second column |
+
+[Click here for a Markdown cheat sheet](https://www.markdownguide.org/cheat-sheet/)
+
+## Curly braces
+
+MMP allows you to put together maths problems with random numbers, but how does it know what is the random number `a` and what is just a letter "a"? You need to surround it with two pairs of curly braces.
+
+If you have a variable `a`, then to get that number out you do `{{a}}`. You can do a lot more inside those curly braces than just pulling out a random number though. You can do maths with them.
+
+For example, if `x=5` and `y=2`, then `{{x+y}}` will give you `7`. `{{x*y}}` will give you `10`. `{{x**y}}` will give you `25`, because `**` means "to the power of" here.
+
+In the background the system uses Nunjucks, which is extremely powerful. If you want to know more of the powers you now have, see the [Nunjucks templating docs](https://mozilla.github.io/nunjucks/templating.html#math). I've helpfully linked you to the most useful part of the docs, the Maths bit.
+
+## Maths equations
+
+We know that `**` means bold in Markdown, but there's another special character that we will really need - `$`. This one means "put a maths equation here".
+
+Try it: $x+y$
+
+Whoa do you see that? The $x$ and $y$ have come alive and are all fancy. That's cause here I used `$` to write `$x+y`.
+
+That was easy. Now though how do you write $x \times y$?
+
+That's a bit harder. You have to write `$x \times y$`. That's because there's an `x` button on your keyboard, and a `*` button which computer code uses, but no $\times$ button. So we have to write `\times`.
+
+The `\times` bit comes from a language called Latex. It allows you to make pretty much any maths equation you like.
+
+The academics among you will already be nodding your head, potentially having flashbacks about overdue papers. Latex, it turns out, is everywhere in academia. It's not as common in high schools though.
+
+Let's try something more complex. Integrals. Here's one:
+
+$\int_{b}^{a} x^2 dx$
+
+That was: `$\int_{b}^{a} x^2 dx$`.
+
+If you have a maths equation you need printing, check out the [Wikibooks article on it](https://en.wikibooks.org/wiki/LaTeX/Mathematics#Symbols).
+
+# Exercises
+
+Let's build an exercise! You can load up exercises with information screens (written in Markdown) and problems. Finally, you can put in a finish screen if you want.
+
+We'll go over problems in more detail below, but let's go over information screens here.
+
+The information screen is written in Markdown. This means you can put in all the stuff we looked at in the previous section. You can make things **bold** and put in maths equations. It's usually used for either framing the exercise or teaching new stuff.
+
+# Building a problem
+
+A problem can contain random variables, a problem statement, and an answer. They can also have parameters if you want to use the same problem over and over again.
+
+## Variables
+
+MMP promises randomised problems. To do this we use what we call "variables" cause they can vary in value. Also, that's the computer term for just this thing.
+
+- **Number**: This will choose a random number between what you set as min and what you set as max. Step is the distance between numbers. For instance, if `min=4`, `max=10`, and `step=2`, then the choices for the random number will be `4,6,8,10`.
+- **Letter**: Sometimes you just need a random letter for algebra. This will give you one. Put the letters you don't want in `exclude`. To say you don't want another letter variable put it in curly brackets.
+
+### Answers
+
+Answers are almost always in curly brackets. For instance, if the answer is `a+b` then you'll put in `{{a+b}}` in the answer field. This will make it work out what `a+b` is for you and put that as the answer.
+
+Here are the potential answer types you can have:
+
+#### Numbers
+
+You need to give an answer that ends up as a number. I.e. the answer is likely going to be something like `{{a+b}}`.
+
+There's a catch, though. Computers aren't very good with numbers, especially decimals. For instance, if the final answer is `0.3` then even if the student puts in `0.3` they won't get it right. This is due to some weirdness around base 2. To make up for this we have Precision, which is how close the student needs to be, and Decimal Places, which is how many decimal places to show when printing out the answer.
+
+#### Text
+
+The answer is some letters, usually one letter.
+
+#### Fillins
+
+This is a bit harder. Sometimes you have a fancy maths equation and you want the student to fill in the missing numbers. For instance, you might have a matrix, or you might be asking for the result of an exponent. To allow this we have the **Fillins** answer type.
+
+
+## Problem parameters
+
+Problems are meant to be repeatable.
