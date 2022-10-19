@@ -70,17 +70,31 @@ That was: `$\int_{b}^{a} x^2 dx$`.
 
 If you have a maths equation you need printing, check out the [Wikibooks article on it](https://en.wikibooks.org/wiki/LaTeX/Mathematics#Symbols).
 
-# Exercises
+# The structure of an exercise
 
 Let's build an exercise! You can load up exercises with information screens (written in Markdown) and problems. Finally, you can put in a finish screen if you want.
 
-We'll go over problems in more detail below, but let's go over information screens here.
+## Information screens
 
-The information screen is written in Markdown. This means you can put in all the stuff we looked at in the previous section. You can make things **bold** and put in maths equations. It's usually used for either framing the exercise or teaching new stuff.
+Maths is about learning and it's usually good to have a screen that tells the student how to complete the problems. To do this we have an information screen. The information screen is just text that is shown to the student. It is written in Markdown. This means you can put in all the stuff we looked at in the previous section. You can make things **bold** and put in maths equations.
+
+You'll see that as you write in Markdown, the text will appear, fully formatted, in the example. This way you can see what it will end up looking like to a student!
+
+You can add an information screen by pressing the "Add information screen" button.
+
+## Finish message
+
+This is a special kind of information screen that goes at the end. It is usually a "well done" kind of message, but you can put whatever you want. This could include motivational messages, links to further resources, your thoughts on the current economic state of the fishing industry, anything really.
+
+Like information screens you can put in markdown here.
+
+## Problems
+
+Finally let's get to problems. Actually problems are the core of MMP so this kind of needs its own section. Let's do that!
 
 # Building a problem
 
-A problem can contain random variables, a problem statement, and an answer. They can also have parameters if you want to use the same problem over and over again.
+A problem can contain random variables, a problem statement, and an answer.
 
 ## Variables
 
@@ -93,23 +107,43 @@ MMP promises randomised problems. To do this we use what we call "variables" cau
 
 Answers are almost always in curly brackets. For instance, if the answer is `a+b` then you'll put in `{{a+b}}` in the answer field. This will make it work out what `a+b` is for you and put that as the answer.
 
-Here are the potential answer types you can have:
+Currently you can have answers that are:
+
+- Numbers
+- Text
+- Fillins
 
 ### Numbers
 
-You need to give an answer that ends up as a number. I.e. the answer is likely going to be something like `{{a+b}}`.
+Maths is all about numbers, so the answers are often just numbers. Like 1. Or 2. In MMP, the answer will likely be a formula, so you're likely going to be putting in something like `{{a+b}}`.
 
-There's a catch, though. Computers aren't very good with numbers, especially decimals. For instance, if the final answer is `0.3` then even if the student puts in `0.3` they won't get it right. This is due to some weirdness around base 2. To make up for this we have Precision, which is how close the student needs to be, and Decimal Places, which is how many decimal places to show when printing out the answer.
+There's a catch, though. Computers aren't very good with numbers, especially decimals. This is because they count in base 2. For instance, if the final answer is `0.3` then even if the student puts in `0.3` they won't get it right. That's cause you can't actually represent `0.3` in base 2! To make up for this we have Precision, which is how close the student needs to be, and Decimal Places, which is how many decimal places to show when printing out the answer.
 
 ### Text
 
-The answer is some letters, usually one letter.
+The answer is text. Like this sentence. Or this one.
+
+This answer type is a bit tricky. The problem is the student could put anything in there and we don't have the ability to check grammar, spelling, or ignore capitalisation yet. Most likely you're going to want to use multiple choice instead if the answer is text.
 
 ### Fillins
 
 This is a bit harder. Sometimes you have a fancy maths equation and you want the student to fill in the missing numbers. For instance, you might have a matrix, or you might be asking for the result of an exponent. To allow this we have the **Fillins** answer type.
 
 
-## Problem parameters
+## Optional extras
 
-Problems are meant to be repeatable.
+At the top right of each problem there are three lines that open a menu. From here you can toggle some optioanal extras that might help you make better problems and exercises. They take up a bit more space though so we don't include it right off the bat.
+
+### Parameters
+
+Let's say you've got an adding problem. You say "`a` and `b` are numbers between 1 and 10, what's `a+b`?"
+
+Great! You can generate lots of problems with this one problem spec. Up to 100 unique problems in fact (or 50 if you're extremely pedantic and decide that `4+8` is the same as `8+4`).
+
+You decide, though, that you want to get the problem to be a bit harder. Maybe adding two numbers between 1 and 15. Then a bit harder again with numbers between 10 and 20.
+
+"That's a bit annoying," you think, "I have to rewrite the entire problem again!"
+
+This is the situation parameters are supposed to help. You can set parameters to be a number, say `min_parameter = 1` and `max_parameter = 10`. Then when you repeat the problem it will ask you for what you want to set the parameters to.
+
+When you're doing the variables, you can then set `min = {{min_parameter}}` and `max = {{max_parameter}}`. That way the two numbers you're adding will be between whatever is set for `min_parameter` and whatever is set for `max_parameter`.
