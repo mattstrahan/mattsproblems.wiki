@@ -147,3 +147,42 @@ You decide, though, that you want to get the problem to be a bit harder. Maybe a
 This is the situation parameters are supposed to help. You can set parameters to be a number, say `min_parameter = 1` and `max_parameter = 10`. Then when you repeat the problem it will ask you for what you want to set the parameters to.
 
 When you're doing the variables, you can then set `min = {{min_parameter}}` and `max = {{max_parameter}}`. That way the two numbers you're adding will be between whatever is set for `min_parameter` and whatever is set for `max_parameter`.
+
+# Functions you can use in curly braces
+
+The simple arithmetic of adding, subtracting, multiplying, dividing, and exponents gets you a lot of places, but maths has a lot more than that. Unless you want to manually work out `cos` every time you might need some functions.
+
+Actually, first there are a few constants that you might want and they're represented this way:
+
+- **pi**
+- **e**
+
+And then there are some functions you can refer to. Here are the rounding and integer functions:
+
+- `round(number)`: Round the number to the nearest integer
+- `floor(number)`: The integer below the number
+- `ceil(number)`: Round up to the integer above
+- `abs(number)`: The absolute value of the integer, i.e. if it's negative turn it positive
+- `max(a,b,c...)`: The maximum number of a bunch of numbers
+- `min(a,b,c...)`: The minimum number of a bunch of numbers
+- `lcm(a,b)`: The lowest common multiple of two numbers
+- `gcd(a,b)`: The greatest common divisor of two numbers
+- `random()`: A random number
+
+You can also have trig functions:
+
+- `sin(number)`
+- `cos(number)`
+- `tan(number)`
+- `asin(number)`: arcsin, or the inverse of the `sin` function
+- `acos(number)`: arccos, or the inverse of the `cos` function
+- `atan(number)`: arctan, or the inverse of the `tan` function
+
+Exponent functions are below:
+
+- `ln(number)`: The natural logorithm
+
+Here are some helpful additional functions:
+
+- `showDecimals(number, decimalplaces)`: Show a number to a set number of decimal places. This is specific, so for `showDecimals(81,2)` it will show $81.00$. Useful for rounding.
+- `pip(number)`: This returns a plus if the number is positive. OK, so, you know how there are negative numbers? Well adding a negative number is the same as subtracting it, but if you just type in `{{a}} + {{b}}` and `b` is negative it'll look like $2+-3$ when you actually want $2-3$. So instead you write `{{a}} {{pip(b)}} {{b}}`.
