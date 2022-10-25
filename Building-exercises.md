@@ -197,3 +197,21 @@ There are two ways of getting around this:
 
 - **Use spaces**: Most of the time Latex removes spaces in maths equations, so you can write `$\frac{ {{a}} }{ {{b}} }$` and that'll work great!
 - **Put the curly braces in the variable**: If the above doesn't work, the second trick is to have the variable return the curly braces as well. In the above it will be `$\frac{{'{' + a + '}'}}{{'{' + b + '}'}}$`. Once it's done parsing all that, it'll return `$\frac{a}{b}$`.
+
+## Going from the answer to the question
+
+Let's say you had a problem like "What is a/b?", wanting the answer to be an integer. Now you might approach creating this problem by having two variables, `a` and `b`. You then write the following in the question:
+
+```
+What is {{a}} / {{b}}?
+```
+
+and have this for the answer:
+
+```
+{{a/b}}
+```
+
+But of course most of the time you'd get a decimal here. The big brained among you might go "Let's do min as `{{2*a}}` and step as `{{a}}` then `b` will always divide `a`! That's true, but it's far easier to go from the answer to the question for this one. Make two variables `a` and `b`, make the question `What is {{a*b}} / {{b}}?`, then the answer will be just `{{a}}`!
+
+There's many cases where having one of the variables be the answer makes the question a lot easier to write. It's always something to keep in your back pocket!
