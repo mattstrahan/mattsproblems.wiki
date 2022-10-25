@@ -52,7 +52,7 @@ We know that `**` means bold in Markdown, but there's another special character 
 
 Try it: $x+y$
 
-Whoa do you see that? The $x$ and $y$ have come alive and are all fancy. That's cause here I used `$` to write `$x+y`.
+Whoa do you see that? The $x$ and $y$ have come alive and are all fancy. That's cause here I used `$` to write `$x+y$`.
 
 That was easy. Now though how do you write $x \times y$?
 
