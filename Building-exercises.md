@@ -18,7 +18,7 @@ I haven't been able to put in Microsoft Word into the app. Microsoft won't let m
 
 Here's some of the ways to format things in Markdown:
 
-`*One asterisk makes things italic*`: *One astrisk makes things italic*`
+`*One asterisk makes things italic*`: *One astrisk makes things italic*
 
 `**Two asterisks make things bold!**`: **Two astrisks make things bold!**
 
