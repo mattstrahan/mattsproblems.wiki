@@ -68,6 +68,20 @@ $\int_{b}^{a} x^2 dx$
 
 That was: `$\int_{b}^{a} x^2 dx$`.
 
+A key trick you might want is to use the double dollar sign for a full line of maths. This often has the effect of making the equation bigger, instead of cramming it into a single line. Let's try that integral again but instead use `$$` instead of `$`. It will also centre the equation.
+
+```
+$$
+\int_{b}^{a} x^2 dx
+$$
+```
+
+$$
+\int_{b}^{a} x^2 dx
+$$
+
+Isn't that better?
+
 If you have a maths equation you need printing, check out the [Wikibooks article on it](https://en.wikibooks.org/wiki/LaTeX/Mathematics#Symbols).
 
 # The structure of an exercise
@@ -129,6 +143,31 @@ This answer type is a bit tricky. The problem is the student could put anything 
 
 This is a bit harder. Sometimes you have a fancy maths equation and you want the student to fill in the missing numbers. For instance, you might have a matrix, or you might be asking for the result of an exponent. To allow this we have the **Fillins** answer type.
 
+A fillin question might look something like this:
+
+![image](https://user-images.githubusercontent.com/113327250/197679078-e7d72c7d-35a4-4a48-a65f-de531ddf39fe.png)
+
+The student can then enter the numbers directly into the equation.
+
+To allow fillins there's a new function called `fillin(answer)` that is accessible only when entering in fillin answers. You write `fillin(answer)` where you had the answer.
+
+For example, the above was done with the following code:
+
+```
+$$
+\frac{ {{b}} }{ {{a}} }={{fillin(floor(b/a))}}\frac{ {{fillin((b%a))}} }{ {{a}} }
+$$
+```
+
+Here's where I've got to admit something. Fillins are a hack. I've been using Katex in ways it was never intended to be used and quite frankly I worry about the reaction of the Katex developers when they hear I've been using it this way. But it works...mostly. You should always try and test fillins to make sure they display what you're expecting. Sometimes they can also have some weird thing where the field is hard to click.
+
+If the fillin is too small, you usually need to have a separate line for the maths. I.e. instead of going `$\frac{a}{b}$` use the double dollar sign like this:
+
+```
+$$
+\frac{a}{b}
+$$
+```
 
 ## Optional extras
 
