@@ -191,7 +191,7 @@ Here are some helpful additional functions:
 
 ## Curly braces in maths equations
 
-Maths equations like $\frac{a}{b}$ is expressed as `$\frac{a}{b}$`. That's great and all, but see how Latex used curly braces as well? That can sometimes get us into trouble. Let's say you want to have `a` and `b` as variables, you might just want to go `$\frac{{{a}}}{{{b}}}$`. That won't work, because the first two curly braces will be counted as the start of a variable!
+Maths equations like $\frac{a}{b}$ are expressed as `$\frac{a}{b}$`. That's great and all, but see how Latex used curly braces as well? That can sometimes get us into trouble. Let's say you want to have `a` and `b` as variables, you might just want to go `$\frac{{{a}}}{{{b}}}$`. That won't work, because the first two curly braces will be counted as the start of a variable!
 
 There are two ways of getting around this:
 
