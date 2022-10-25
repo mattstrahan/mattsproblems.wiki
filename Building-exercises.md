@@ -186,3 +186,14 @@ Here are some helpful additional functions:
 
 - `showDecimals(number, decimalplaces)`: Show a number to a set number of decimal places. This is specific, so for `showDecimals(81,2)` it will show $81.00$. Useful for rounding.
 - `pip(number)`: This returns a plus if the number is positive. OK, so, you know how there are negative numbers? Well adding a negative number is the same as subtracting it, but if you just type in `{{a}} + {{b}}` and `b` is negative it'll look like $2+-3$ when you actually want $2-3$. So instead you write `{{a}} {{pip(b)}} {{b}}`.
+
+# Tips, tricks, and additional considerations
+
+## Curly braces in maths equations
+
+Maths equations like $\frac{a}{b}$ is expressed as `$\frac{a}{b}$`. That's great and all, but see how Latex used curly braces as well? That can sometimes get us into trouble. Let's say you want to have `a` and `b` as variables, you might just want to go `$\frac{{{a}}}{{{b}}}$`. That won't work, because the first two curly braces will be counted as the start of a variable!
+
+There are two ways of getting around this:
+
+- **Use spaces**: Most of the time Latex removes spaces in maths equations, so you can write `$\frac{ {{a}} }{ {{b}} }$` and that'll work great!
+- **Put the curly braces in the variable**: If the above doesn't work, the second trick is to have the variable return the curly braces as well. In the above it will be `$\frac{{'{' + a + '}'}}{{'{' + b + '}'}}$`. Once it's done parsing all that, it'll return `$\frac{a}{b}$`.
